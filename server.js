@@ -32,7 +32,7 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: function (origin, callback) {
-      // allow requests with no origin (like curl, Postman, server-to-server)
+      console.log('Incoming request origin:', origin); // 👈 temporary
       if (!origin || allowedOrigins.includes(origin)) {
         callback(null, true);
       } else {
